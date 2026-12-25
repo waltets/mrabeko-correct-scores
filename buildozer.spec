@@ -1,7 +1,7 @@
 [app]
-title = MR ABEKO CORRECT SCORES
-package.name = mrabekocorrectscores
-package.domain = org.abeko
+title = WALTERS CORRECT SCORES
+package.name = walterscorrectscores
+package.domain = org.walters
 source.dir = .
 source.include_exts = py,png,jpg,json
 version = 1.0.0
