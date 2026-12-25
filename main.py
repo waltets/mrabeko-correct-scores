@@ -1,28 +1,122 @@
 from kivy.app import App
 from kivy.uix.boxlayout import BoxLayout
+from kivy.uix.gridlayout import GridLayout
 from kivy.uix.label import Label
 from kivy.uix.button import Button
-from kivy.uix.textinput import TextInput
 from kivy.core.window import Window
-import webbrowser
-Window.clearcolor=(0,0.08,0,1)
-AIRTEL="0752077397"
-CODE="ABEKO2026"
+
+Window.clearcolor = (0.025, 0.045, 0.04, 1)
+
+GREEN = (0.0, 0.65, 0.30, 1)
+DARK = (0.04, 0.09, 0.07, 1)
+WHITE = (1, 1, 1, 1)
+
 class Main(BoxLayout):
- def __init__(self,**kw):
-  super().__init__(orientation="vertical",padding=20,spacing=12,**kw)
-  self.title=Label(text="MR ABEKO\nCORRECT SCORES",font_size=32,bold=True,color=(0,1,0.3,1))
-  self.body=Label(text="TODAY FREE\n\nArsenal vs Chelsea\nCorrect Score: 2-1\n\nReal Madrid vs Barca\nCorrect Score: 1-1",font_size=22)
-  self.add_widget(self.title);self.add_widget(self.body)
-  self.code=TextInput(hint_text="Enter VIP unlock code",multiline=False,size_hint_y=None,height=55)
-  self.add_widget(self.code)
-  for t,f in [("TODAY FREE",self.free),("VIP - 5K AIRTEL",self.vip),("UNLOCK VIP",self.unlock),("I HAVE PAID - WHATSAPP",self.wa)]:
-   b=Button(text=t,font_size=20,background_color=(0,0.6,0,1));b.bind(on_press=lambda x,f=f:f());self.add_widget(b)
- def free(self):self.body.text="TODAY FREE\n\nArsenal vs Chelsea\nCorrect Score: 2-1\n\nReal Madrid vs Barca\nCorrect Score: 1-1"
- def vip(self):self.body.text=f"VIP CORRECT SCORES\n\nSend UGX 5,000 Airtel\nNumber: {AIRTEL}\nName: Abeko Yunusu\n\nThen tap I HAVE PAID"
- def unlock(self):
-  self.body.text="VIP UNLOCKED\n\nMan City vs Liverpool\nCorrect Score: 3-1\n\nBayern vs Dortmund\nCorrect Score: 2-0" if self.code.text.strip()==CODE else "Wrong code bro.\nPay 5k Airtel first."
- def wa(self):webbrowser.open("https://wa.me/256"+AIRTEL[1:]+"?text=I%20have%20paid%205k%20for%20VIP")
+    def __init__(self, **kwargs):
+        super().__init__(orientation="vertical",
+                         padding=15, spacing=12, **kwargs)
+
+        header = BoxLayout(size_hint_y=None, height=75)
+        self.logo = Label(
+            text="MR ABEKO",
+            font_size=29,
+            bold=True,
+            color=GREEN
+        )
+        header.add_widget(self.logo)
+        self.add_widget(header)
+
+        self.subtitle = Label(
+            text="FOOTBALL INTELLIGENCE",
+            font_size=13,
+            color=WHITE,
+            size_hint_y=None,
+            height=30
+        )
+        self.add_widget(self.subtitle)
+
+        self.body = BoxLayout(orientation="vertical", spacing=12)
+        self.add_widget(self.body)
+
+        nav = GridLayout(cols=3, spacing=6,
+                         size_hint_y=None, height=55)
+
+        for name, page in [
+            ("HOME", self.home),
+            ("FIXTURES", self.fixtures),
+            ("STATISTICS", self.statistics)
+        ]:
+            btn = Button(
+                text=name,
+                background_normal="",
+                background_color=GREEN,
+                color=WHITE,
+                bold=True
+            )
+            btn.bind(on_press=lambda x, p=page: p())
+            nav.add_widget(btn)
+
+        self.add_widget(nav)
+        self.home()
+
+    def show(self, title, content):
+        self.body.clear_widgets()
+
+        self.body.add_widget(Label(
+            text=title,
+            font_size=23,
+            bold=True,
+            color=GREEN,
+            size_hint_y=None,
+            height=55
+        ))
+
+        self.body.add_widget(Label(
+            text=content,
+            font_size=17,
+            color=WHITE,
+            halign="left",
+            valign="top"
+        ))
+
+    def home(self):
+        self.show(
+            "WELCOME",
+            "Your football analysis centre.\n\n"
+            "Explore:\n\n"
+            "• Upcoming fixtures\n\n"
+            "• Team performance\n\n"
+            "• Historical results\n\n"
+            "• Head-to-head records\n\n"
+            "• League statistics\n\n"
+            "Data-driven football intelligence.\n\n"
+            "Version 1.0"
+        )
+
+    def fixtures(self):
+        self.show(
+            "FIXTURES",
+            "UPCOMING MATCHES\n\n"
+            "Match information will appear here "
+            "when connected to a football data provider.\n\n"
+            "No live data connected yet."
+        )
+
+    def statistics(self):
+        self.show(
+            "STATISTICS",
+            "FOOTBALL DATA CENTRE\n\n"
+            "Team form\n\n"
+            "Historical results\n\n"
+            "Goals statistics\n\n"
+            "Head-to-head records\n\n"
+            "League performance\n\n"
+            "Statistical data integration: PENDING"
+        )
+
 class AbekoApp(App):
- def build(self):return Main()
+    def build(self):
+        self.title = "MR ABEKO CORRECT SCORES"
+        return Main()
+
 AbekoApp().run()
