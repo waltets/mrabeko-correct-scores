@@ -3,31 +3,26 @@ from kivy.uix.boxlayout import BoxLayout
 from kivy.uix.label import Label
 from kivy.uix.button import Button
 from kivy.uix.textinput import TextInput
-import json, urllib.request, ssl
-class Home(BoxLayout):
-    def __init__(self,**kw):
-        super().__init__(orientation="vertical",padding=20,spacing=12,**kw)
-        self.data={"free":["Loading..."],"vip":[],"yesterday":[]}
-        try:
-            ctx=ssl._create_unverified_context()
-            url="https://raw.githubusercontent.com/waltets/Abeko-Yenusu/main/tips.json"
-            self.data=json.loads(urllib.request.urlopen(url,context=ctx,timeout=10).read())
-        except Exception as e:
-            self.data={"free":["Arsenal vs Chelsea - 2:1"],"vip":["VIP tip hidden"],"yesterday":["No results yet"]}
-        self.label=Label(text="ABEKO CORRECT SCORES\n\nFREE TIPS:\n"+"\n".join(self.data["free"]),font_size=20,halign="center")
-        self.add_widget(self.label)
-        self.code=TextInput(hint_text="Enter VIP code (pay 3k)",multiline=False,font_size=20,size_hint_y=None,height=60)
-        self.add_widget(self.code)
-        b=Button(text="UNLOCK VIP - 3K",font_size=22,size_hint_y=None,height=70)
-        b.bind(on_press=self.unlock); self.add_widget(b)
-        y=Button(text="YESTERDAY RESULTS",font_size=20,size_hint_y=None,height=60)
-        y.bind(on_press=lambda x:setattr(self.label,"text","YESTERDAY:\n"+"\n".join(self.data["yesterday"])))
-        self.add_widget(y)
-    def unlock(self,x):
-        if self.code.text.strip()=="ABEKO3K":
-            self.label.text="VIP TIPS:\n"+"\n".join(self.data["vip"])
-        else:
-            self.label.text="Wrong code\nPay 3k to Abeko for VIP code"
+from kivy.core.window import Window
+import webbrowser
+Window.clearcolor=(0,0.08,0,1)
+AIRTEL="0752077397"
+CODE="ABEKO2026"
+class Main(BoxLayout):
+ def __init__(self,**kw):
+  super().__init__(orientation="vertical",padding=20,spacing=12,**kw)
+  self.title=Label(text="MR ABEKO\nCORRECT SCORES",font_size=32,bold=True,color=(0,1,0.3,1))
+  self.body=Label(text="TODAY FREE\n\nArsenal vs Chelsea\nCorrect Score: 2-1\n\nReal Madrid vs Barca\nCorrect Score: 1-1",font_size=22)
+  self.add_widget(self.title);self.add_widget(self.body)
+  self.code=TextInput(hint_text="Enter VIP unlock code",multiline=False,size_hint_y=None,height=55)
+  self.add_widget(self.code)
+  for t,f in [("TODAY FREE",self.free),("VIP - 5K AIRTEL",self.vip),("UNLOCK VIP",self.unlock),("I HAVE PAID - WHATSAPP",self.wa)]:
+   b=Button(text=t,font_size=20,background_color=(0,0.6,0,1));b.bind(on_press=lambda x,f=f:f());self.add_widget(b)
+ def free(self):self.body.text="TODAY FREE\n\nArsenal vs Chelsea\nCorrect Score: 2-1\n\nReal Madrid vs Barca\nCorrect Score: 1-1"
+ def vip(self):self.body.text=f"VIP CORRECT SCORES\n\nSend UGX 5,000 Airtel\nNumber: {AIRTEL}\nName: Abeko Yunusu\n\nThen tap I HAVE PAID"
+ def unlock(self):
+  self.body.text="VIP UNLOCKED\n\nMan City vs Liverpool\nCorrect Score: 3-1\n\nBayern vs Dortmund\nCorrect Score: 2-0" if self.code.text.strip()==CODE else "Wrong code bro.\nPay 5k Airtel first."
+ def wa(self):webbrowser.open("https://wa.me/256"+AIRTEL[1:]+"?text=I%20have%20paid%205k%20for%20VIP")
 class AbekoApp(App):
-    def build(self): return Home()
+ def build(self):return Main()
 AbekoApp().run()
