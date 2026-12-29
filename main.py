@@ -4,76 +4,66 @@ from kivy.uix.button import Button
 from kivy.uix.label import Label
 from kivy.uix.scrollview import ScrollView
 from kivy.core.window import Window
-from kivy.graphics import Color, Rectangle
 
-Window.clearcolor = (0.035, 0.035, 0.045, 1)
+Window.clearcolor = (0.025, 0.025, 0.035, 1)
 
 GOLD = (0.95, 0.70, 0.20, 1)
 WHITE = (1, 1, 1, 1)
-DARK = (0.07, 0.07, 0.08, 1)
 
 class Main(BoxLayout):
     def __init__(self, **kwargs):
         super().__init__(orientation="vertical", **kwargs)
 
-        header = BoxLayout(size_hint_y=None, height=100,
-                           padding=10)
-
-        title = Label(
-            text="[b]WALTERS[/b]\n[color=EFB333]CORRECT SCORES[/color]",
-            markup=True,
-            font_size=27,
-            halign="center"
-        )
-
-        header.add_widget(title)
+        header = BoxLayout(size_hint_y=None, height=95, padding=10)
+        header.add_widget(Label(
+            text="[b]ABEKO[/b]\n[color=EFB333]SPORTS ANALYTICS[/color]",
+            markup=True, font_size=25
+        ))
         self.add_widget(header)
 
+        self.scroll = ScrollView()
         self.body = Label(
-            text="[b]WELCOME TO WALTERS[/b]\n\n"
-                 "Your football analysis centre.\n\n"
-                 "Accurate statistics. Smart predictions.\n\n"
-                 "[color=EFB333]FOOTBALL INTELLIGENCE[/color]",
             markup=True,
-            font_size=19,
             halign="center",
-            valign="middle"
+            valign="top",
+            size_hint_y=None,
+            padding=20,
+            font_size=17
         )
+        self.body.bind(texture_size=self.body.setter("size"))
+        self.scroll.add_widget(self.body)
+        self.add_widget(self.scroll)
 
-        scroll = ScrollView()
-        scroll.add_widget(self.body)
-        self.add_widget(scroll)
+        nav = BoxLayout(size_hint_y=None, height=65, spacing=2)
 
-        nav = BoxLayout(size_hint_y=None, height=65, spacing=3)
-
-        for t in ["HOME", "FIXTURES", "AI TIPS", "MANUAL", "HISTORY"]:
-            b = Button(
-                text=t,
-                background_normal="",
-                background_color=(0.13, 0.11, 0.07, 1),
-                color=GOLD,
+        for page in ["HOME", "FIXTURES", "ANALYSIS", "STATS", "HISTORY"]:
+            btn = Button(
+                text=page,
+                font_size=10,
                 bold=True,
-                font_size=11
+                color=GOLD,
+                background_normal="",
+                background_color=(0.12, 0.10, 0.07, 1)
             )
-            b.bind(on_press=lambda x, t=t: self.show(t))
-            nav.add_widget(b)
+            btn.bind(on_press=lambda x, p=page: self.show(p))
+            nav.add_widget(btn)
 
         self.add_widget(nav)
+        self.show("HOME")
 
-    def show(self, t):
+    def show(self, page):
         pages = {
-            "HOME": "[b]WALTERS CORRECT SCORES[/b]\n\nWelcome!\n\nFootball analysis centre.",
-            "FIXTURES": "[b]UPCOMING FIXTURES[/b]\n\nMatch fixtures will appear here.",
-            "AI TIPS": "[b]AI PREDICTIONS[/b]\n\nStatistical prediction engine coming soon.",
-            "MANUAL": "[b]MANUAL PREDICTIONS[/b]\n\nYour own predictions will appear here.",
-            "HISTORY": "[b]PREDICTION HISTORY[/b]\n\nYour previous predictions and results."
+            "HOME": "[b][color=EFB333]WELCOME TO ABEKO[/color][/b]\n\nFOOTBALL INTELLIGENCE\n\nYour football analytics centre.\n\n[color=EFB333]MATCH STATISTICS[/color]\n\nTeam performance\n\nMatch analysis\n\nFootball data\n\nProfessional statistical reports",
+            "FIXTURES": "[b][color=EFB333]UPCOMING FIXTURES[/color][/b]\n\nFootball fixtures will appear here.\n\nMatch schedules and team information.",
+            "ANALYSIS": "[b][color=EFB333]MATCH ANALYSIS[/color][/b]\n\nDetailed team comparisons.\n\nRecent form\n\nHead-to-head statistics\n\nHome and away performance.",
+            "STATS": "[b][color=EFB333]TEAM STATISTICS[/color][/b]\n\nGoals scored\n\nGoals conceded\n\nClean sheets\n\nRecent performance.",
+            "HISTORY": "[b][color=EFB333]ANALYSIS HISTORY[/color][/b]\n\nPrevious statistical reports and their recorded results."
         }
+        self.body.text = pages[page]
 
-        self.body.text = pages.get(t, t)
-        
-class WaltersApp(App):
+class AbekoApp(App):
     def build(self):
-        self.title = "WALTERS CORRECT SCORES"
+        self.title = "ABEKO SPORTS ANALYTICS"
         return Main()
 
-WaltersApp().run()
+AbekoApp().run()

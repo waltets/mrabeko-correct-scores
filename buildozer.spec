@@ -1,7 +1,7 @@
 [app]
-title = WALTERS CORRECT SCORES
-package.name = walterscorrectscores
-package.domain = org.walters
+title = ABEKO SPORTS ANALYTICS
+package.name = sportsanalytics
+package.domain = com.abeko
 source.dir = .
 source.include_exts = py,png,jpg,json
 version = 1.0.0
